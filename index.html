@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Redes Sociales para tu Negocio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --azul: #0b1f3a;
+  --azul-oscuro: #06122a;
+  --azul-claro: #1674e8;
+  --celeste: #4fb3ff;
+  --amarillo: #ffc928;
+  --naranja: #ff8a00;
+  --verde: #20bf58;
+  --blanco: #ffffff;
+  --gris: #f4f6fb;
+  --texto: #172235;
+  --suave: #667085;
+  --sombra: 0 20px 50px rgba(11,31,58,.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  background: var(--gris);
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 92%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(11,31,58,.08);
+  border-bottom: 1px solid rgba(255,255,255,.6);
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--azul);
+}
+
+.logo span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--azul-claro);
+}
+
+.logo-pin {
+  font-size: 35px;
+  filter: drop-shadow(0 6px 8px rgba(229,57,53,.35));
+  animation: rebote 2.8s ease-in-out infinite;
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.menu a {
+  font-weight: 600;
+  position: relative;
+}
+
+.menu a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--celeste));
+  transition: width .25s;
+}
+
+.menu a:not(.btn):hover::after {
+  width: 100%;
+}
+
+.menu a:hover {
+  color: var(--azul-claro);
+}
+
+.btn {
+  padding: 13px 24px;
+  border-radius: 30px;
+  display: inline-block;
+  font-weight: 700;
+  text-align: center;
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* brillo que cruza el botón */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s;
+}
+
+.btn:hover::before {
+  left: 125%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-azul {
+  background: linear-gradient(135deg, var(--azul-claro), #3b8dff);
+  color: white;
+  box-shadow: 0 8px 20px rgba(22,116,232,.35);
+}
+
+.btn-azul:hover {
+  box-shadow: 0 12px 28px rgba(22,116,232,.5);
+}
+
+.btn-amarillo {
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+  color: #111;
+  box-shadow: 0 10px 30px rgba(255,170,0,.45);
+  font-size: 17px;
+  padding: 16px 32px;
+}
+
+.btn-amarillo:hover {
+  box-shadow: 0 14px 40px rgba(255,170,0,.65);
+}
+
+.btn-verde {
+  background: linear-gradient(135deg, #25d366, #128c4a);
+  color: white;
+  box-shadow: 0 10px 30px rgba(32,191,88,.45);
+  font-size: 17px;
+  padding: 16px 32px;
+  white-space: nowrap;
+}
+
+.btn-verde:hover {
+  box-shadow: 0 14px 40px rgba(32,191,88,.65);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  background:
+    linear-gradient(110deg, rgba(6,18,42,.97) 0%, rgba(8,25,48,.88) 45%, rgba(8,25,48,.55) 100%),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80");
+  background-position: center;
+  background-size: cover;
+  color: white;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* manchas de luz de colores */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .55;
+  z-index: -1;
+  animation: flotar 12s ease-in-out infinite;
+}
+
+.hero::before {
+  width: 420px;
+  height: 420px;
+  background: var(--azul-claro);
+  top: -120px;
+  right: 10%;
+}
+
+.hero::after {
+  width: 340px;
+  height: 340px;
+  background: var(--amarillo);
+  bottom: -160px;
+  right: -60px;
+  opacity: .35;
+  animation-delay: -6s;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.12); }
+}
+
+/* cuadrícula sutil tipo mapa */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+/* pines de mapa decorativos */
+.pin-deco {
+  position: absolute;
+  z-index: -1;
+  font-size: 42px;
+  opacity: .9;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
+  animation: rebote 3.2s ease-in-out infinite;
+}
+
+.pin-deco::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,201,40,.8);
+  transform: scaleY(.35);
+  animation: onda 2.4s ease-out infinite;
+}
+
+@keyframes onda {
+  0% { opacity: .9; transform: scale(.4) scaleY(.35); }
+  100% { opacity: 0; transform: scale(2.4) scaleY(.35); }
+}
+
+.pin-1 { top: 22%; right: 16%; }
+.pin-2 { top: 58%; right: 30%; font-size: 30px; animation-delay: -1s; }
+.pin-3 { top: 38%; right: 6%; font-size: 26px; animation-delay: -2s; }
+
+.hero-content {
+  padding: 110px 0 120px;
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.06;
+  margin-bottom: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: 0 6px 30px rgba(0,0,0,.35);
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, var(--amarillo), var(--naranja), var(--amarillo));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo-texto 4s linear infinite;
+}
+
+@keyframes brillo-texto {
+  to { background-position: 200% center; }
+}
+
+.hero p {
+  font-size: clamp(17px, 2vw, 23px);
+  margin-bottom: 36px;
+  color: #d7e3f5;
+  max-width: 640px;
+}
+
+/* entrada animada del hero */
+.hero h1,
+.hero p,
+.hero .btn {
+  animation-name: aparecer;
+  animation-duration: .9s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+
+.hero h1 { animation-name: aparecer, none; }
+.hero h1 span { animation: brillo-texto 4s linear infinite; }
+.hero p { animation-delay: .15s; }
+.hero .btn { animation-delay: .3s; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* onda inferior del hero */
+.hero-onda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  line-height: 0;
+  z-index: 0;
+}
+
+.hero-onda svg {
+  width: 100%;
+  height: 70px;
+  display: block;
+}
+
+/* RESEÑAS */
+
+.reseñas {
+  padding: 70px 0 80px;
+  background: white;
+  position: relative;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.titulo h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--azul);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.titulo h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 70px;
+  height: 5px;
+  margin-left: -35px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--amarillo));
+}
+
+.titulo p {
+  color: var(--suave);
+  font-size: 17px;
+  margin-top: 10px;
+}
+
+.resumen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 28px auto 45px;
+  padding: 14px 28px;
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(135deg, #fff8e1, #fff);
+  border: 1px solid #ffe7a3;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(245,184,0,.18);
+}
+
+.estrellas {
+  color: #f5b800;
+  font-size: 26px;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 10px rgba(245,184,0,.45);
+}
+
+.resumen strong {
+  font-size: 22px;
+  color: var(--azul);
+}
+
+.resumen span:last-child {
+  color: var(--suave);
+  font-weight: 500;
+}
+
+/* TARJETAS */
+
+.grid-reseñas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(11,31,58,.06);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* comilla decorativa */
+.tarjeta::before {
+  content: "\201C";
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-size: 110px;
+  font-family: Georgia, serif;
+  line-height: 1;
+  color: rgba(22,116,232,.08);
+  pointer-events: none;
+  transition: color .3s;
+}
+
+/* barra de color arriba al pasar el mouse */
+.tarjeta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--azul-claro), var(--celeste), var(--amarillo));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(11,31,58,.14);
+  border-color: transparent;
+}
+
+.tarjeta:hover::after {
+  transform: scaleX(1);
+}
+
+.tarjeta:hover::before {
+  color: rgba(22,116,232,.16);
+}
+
+.cliente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #2467d1;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(11,31,58,.18);
+  border: 3px solid white;
+  outline: 2px solid #e8edf4;
+}
+
+/* avatar con foto en lugar de iniciales: aro de colores tipo historia */
+.avatar-foto {
+  overflow: hidden;
+  padding: 0;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4.5px #f5b800,
+    0 6px 16px rgba(11,31,58,.25);
+  background: #fff !important;
+}
+
+.avatar-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+
+.tarjeta:hover .avatar-foto img {
+  transform: scale(1.12);
+}
+
+.nombre {
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.fecha {
+  color: #7a8493;
+  font-size: 13px;
+}
+
+.estrellas-tarjeta {
+  color: #f5b800;
+  font-size: 20px;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.comentario {
+  font-size: 15px;
+  color: #3a4659;
+  position: relative;
+}
+
+/* COMO FUNCIONA */
+
+.como {
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(22,116,232,.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255,201,40,.12), transparent 40%),
+    var(--gris);
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 45px;
+  position: relative;
+  counter-reset: paso;
+}
+
+/* línea punteada que une los pasos */
+.pasos::before {
+  content: "";
+  position: absolute;
+  top: 62px;
+  left: 16%;
+  right: 16%;
+  border-top: 3px dashed rgba(22,116,232,.25);
+  z-index: 0;
+}
+
+.paso {
+  background: white;
+  padding: 34px 28px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: var(--sombra);
+  position: relative;
+  z-index: 1;
+  counter-increment: paso;
+  transition: transform .3s, box-shadow .3s;
+  border: 1px solid rgba(255,255,255,.8);
+}
+
+.paso:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(11,31,58,.18);
+}
+
+/* número del paso */
+.paso::before {
+  content: counter(paso);
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  margin-left: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+  color: #111;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(255,138,0,.4);
+}
+
+.icono {
+  font-size: 38px;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 16px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e6f1ff, #f3f8ff);
+  box-shadow: inset 0 0 0 1px rgba(22,116,232,.12);
+  transition: transform .4s;
+}
+
+.paso:hover .icono {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.paso h3 {
+  color: var(--azul);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.paso p {
+  color: #687386;
+}
+
+/* CTA */
+
+.cta {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(79,179,255,.35), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255,201,40,.22), transparent 40%),
+    linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, #123a6b);
+  color: white;
+  border-radius: 28px;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 30px auto 60px;
+  box-shadow: 0 30px 70px rgba(11,31,58,.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::after {
+  content: "📍";
+  position: absolute;
+  right: 22%;
+  top: -30px;
+  font-size: 160px;
+  opacity: .07;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.cta h2 {
+  font-size: 30px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cta p {
+  color: #dbe5f3;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 34px 15px;
+  color: #687386;
+  font-weight: 500;
+  border-top: 1px solid #e3e8f0;
+}
+
+/* WHATSAPP FLOTANTE */
+
+.whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: linear-gradient(135deg, #25d366, #128c4a);
+  color: white;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 25px rgba(18,140,74,.45);
+  z-index: 999;
+  transition: transform .2s;
+}
+
+.whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  z-index: -1;
+  animation: latido 2s ease-out infinite;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+@keyframes latido {
+  0% { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* APARICIÓN AL HACER SCROLL */
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.js .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .grid-reseñas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pasos {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .pasos::before {
+    display: none;
+  }
+
+  .hero-content {
+    padding: 80px 0 100px;
+  }
+
+  .pin-2,
+  .pin-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    padding: 12px 0;
+    flex-direction: column;
+  }
+
+  .menu {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .menu a {
+    font-size: 13px;
+  }
+
+  .menu .btn {
+    padding: 10px 15px;
+  }
+
+  .hero-content {
+    padding: 60px 0 90px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .pin-1 {
+    top: auto;
+    bottom: 70px;
+    right: 8%;
+    font-size: 32px;
+  }
+
+  .grid-reseñas {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    padding: 20px;
+  }
+
+  .cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .cta h2 {
+    font-size: 24px;
+  }
+
+  .reseñas,
+  .como {
+    padding: 50px 0;
+  }
+}
+
+/* menos movimiento para quien lo prefiera */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==================================
+   AJUSTES PARA REDES SOCIALES
+   ================================== */
+
+:root {
+  --azul: #24103f;
+  --azul-oscuro: #17082c;
+  --azul-claro: #8b2fd6;
+  --celeste: #e63888;
+}
+
+.btn-azul {
+  background: linear-gradient(135deg, #8b2fd6, #d62f86);
+  box-shadow: 0 8px 20px rgba(139,47,214,.35);
+}
+
+.btn-azul:hover {
+  box-shadow: 0 12px 28px rgba(139,47,214,.5);
+}
+
+.logo-pin {
+  filter: drop-shadow(0 6px 8px rgba(139,47,214,.35));
+}
+
+.hero {
+  background:
+    linear-gradient(110deg, rgba(23,8,44,.97) 0%, rgba(36,16,63,.88) 45%, rgba(36,16,63,.45) 100%),
+    url("https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=1800&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+.cta {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(230,56,136,.4), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255,201,40,.22), transparent 40%),
+    linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, #5a1d7a);
+}
+
+.cta::after {
+  content: "❤️";
+}
+
+.icono {
+  background: linear-gradient(135deg, #f4e8ff, #ffeef6);
+}
+
+/* que los íconos no tapen el título */
+@media (min-width: 601px) {
+  .pin-1 { top: 14%; right: 9%; }
+  .pin-2 { top: 66%; right: 24%; }
+  .pin-3 { top: 48%; right: 5%; }
+}
+
+/* SERVICIOS */
+
+.servicios {
+  padding: 70px 0 80px;
+  background: white;
+}
+
+.servicios .grid-reseñas {
+  margin-top: 45px;
+}
+
+.servicio {
+  padding: 0;
+}
+
+.servicio::before {
+  content: none;
+}
+
+.servicio img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background: #f4e8ff;
+}
+
+.servicio div {
+  padding: 22px 24px 26px;
+}
+
+.servicio h3 {
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+
+.reseñas {
+  padding-top: 20px;
+}
+
+.compromiso::before {
+  content: none;
+}
+
+/* ==================================
+   DETALLES DE DISEÑO
+   ================================== */
+
+.wa {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+  vertical-align: -.2em;
+}
+
+.whatsapp .wa {
+  width: 32px;
+  height: 32px;
+}
+
+/* portada: texto a la izquierda, celular a la derecha */
+.pin-deco {
+  display: none;
+}
+
+.hero > .container {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 62px);
+}
+
+.escena {
+  position: relative;
+  width: 270px;
+  margin: 60px auto 110px;
+}
+
+.celu {
+  background: white;
+  color: var(--texto);
+  border: 9px solid #12061f;
+  border-radius: 38px;
+  overflow: hidden;
+  transform: rotate(4deg);
+  box-shadow: 0 35px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.25);
+  transition: transform .5s;
+}
+
+.escena:hover .celu {
+  transform: rotate(0);
+}
+
+.celu-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.celu-perfil {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #ffc928, #e63888, #8b2fd6) border-box;
+  border: 3px solid transparent;
+}
+
+.celu img {
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+  display: block;
+}
+
+.celu-pie {
+  padding: 12px 14px 22px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.celu-acciones {
+  font-size: 19px;
+  letter-spacing: 6px;
+  margin-bottom: 4px;
+}
+
+.globo {
+  position: absolute;
+  z-index: 2;
+  background: white;
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.3);
+  animation: rebote 3.4s ease-in-out infinite;
+}
+
+.globo-1 { top: 70px; left: -62px; }
+.globo-2 { bottom: 95px; right: -50px; animation-delay: -1.6s; }
+
+/* servicios */
+.servicios {
+  background:
+    radial-gradient(circle at 95% 15%, rgba(230,56,136,.08), transparent 35%),
+    radial-gradient(circle at 0% 75%, rgba(139,47,214,.09), transparent 40%),
+    white;
+}
+
+.servicio {
+  overflow: hidden;
+}
+
+.servicio img {
+  transition: transform .6s;
+}
+
+.servicio:hover img {
+  transform: scale(1.07);
+}
+
+.servicio div {
+  position: relative;
+  background: white;
+}
+
+.servicio div::before {
+  content: attr(data-icono);
+  position: absolute;
+  top: -28px;
+  right: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  background: white;
+  box-shadow: 0 10px 24px rgba(36,16,63,.2);
+}
+
+.titulo h2 {
+  background: linear-gradient(90deg, var(--azul) 30%, #8b2fd6, #d62f86);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.compromiso {
+  background: linear-gradient(160deg, #fbf6ff, #fff5fa);
+  border-color: #f0e2fa;
+}
+
+footer {
+  background: var(--azul-oscuro);
+  color: #d9c9ea;
+  border-top: 0;
+}
+
+@media (max-width: 850px) {
+  .hero > .container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-content {
+    padding: 60px 0 20px;
+  }
+
+  .escena {
+    width: 230px;
+    margin: 30px auto 110px;
+  }
+
+  .celu img {
+    height: 205px;
+  }
+
+  .globo-1 { left: -45px; }
+  .globo-2 { right: -40px; }
+}
+
+/* FOTO */
+.mi-foto {
+  display: block;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px #e63888, 0 10px 24px rgba(0,0,0,.35);
+  background: url("data:image/webp;base64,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") center 22% / cover;
+}
+
+.soy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 34px;
+  padding-left: 3px;
+  line-height: 1.35;
+}
+
+.soy strong {
+  display: block;
+  font-size: 18px;
+}
+
+.soy small {
+  font-size: 14px;
+  color: #d7e3f5;
+}
+
+.cta .mi-foto {
+  width: 104px;
+  height: 104px;
+}
+
+.cta .mi-foto + div {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+
+<script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+  <div class="container nav">
+
+    <a href="#inicio" class="logo">
+      <div class="logo-pin">📱</div>
+      <div>
+        Hacé Crecer tu Negocio
+        <span>en Redes Sociales</span>
+      </div>
+    </a>
+
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#reseñas" id="menu-reseñas" hidden>Reseñas</a>
+      <a href="#como">Cómo funciona</a>
+
+      <a class="btn btn-azul"
+         href="https://wa.me/5492284690881">
+        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> Escribime
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="pin-deco pin-1" aria-hidden="true">❤️</div>
+  <div class="pin-deco pin-2" aria-hidden="true">💬</div>
+  <div class="pin-deco pin-3" aria-hidden="true">👍</div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <h1>
+        Hacé que tu negocio
+        <span>se destaque más</span>
+        en redes sociales
+      </h1>
+
+      <p>
+        Más presencia. Más consultas. Más oportunidades
+        de conseguir clientes.
+      </p>
+
+      <a href="#servicios" class="btn btn-amarillo">
+        ↗ Conocé más
+      </a>
+
+      <div class="soy">
+        <span class="mi-foto" role="img" aria-label="Foto de Germán"></span>
+        <div>
+          <strong>Soy Germán</strong>
+          <small>Me ocupo personalmente de tus redes</small>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="escena" aria-hidden="true">
+      <div class="globo globo-1">❤️ ¡Me encanta!</div>
+      <div class="celu">
+        <div class="celu-cabeza">
+          <span class="celu-perfil">☕</span>
+          tu_negocio
+        </div>
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=75" alt="">
+        <div class="celu-pie">
+          <div class="celu-acciones">❤️💬📤</div>
+          <strong>tu_negocio</strong> Hoy te esperamos con algo rico ✨
+        </div>
+      </div>
+      <div class="globo globo-2">💬 ¿Hasta qué hora abren?</div>
+    </div>
+
+  </div>
+
+  <div class="hero-onda" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z" fill="#ffffff"></path>
+    </svg>
+  </div>
+
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="container">
+
+    <div class="titulo revelar">
+      <h2>Me ocupo de tus redes</h2>
+      <p>Vos atendés tu negocio, yo lo muestro</p>
+    </div>
+
+    <div class="grid-reseñas">
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=700&q=75" alt="Íconos de redes sociales">
+        <div data-icono="📱">
+          <h3>Manejo de tus cuentas</h3>
+          <p class="comentario">Mantengo tu Instagram y tu Facebook activos, ordenados y con una imagen profesional.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=75" alt="Cámara de fotos">
+        <div data-icono="🎨">
+          <h3>Publicaciones e historias</h3>
+          <p class="comentario">Preparo el diseño y los textos para mostrar tus productos, trabajos y promociones.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=75" alt="Edición de video en una computadora">
+        <div data-icono="🎬">
+          <h3>Reels y videos cortos</h3>
+          <p class="comentario">Edito tus videos para que se entiendan rápido y den ganas de verlos hasta el final.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=75" alt="Agenda con tareas anotadas">
+        <div data-icono="🗓️">
+          <h3>Calendario de contenido</h3>
+          <p class="comentario">Organizamos qué se publica y cuándo, para que tu cuenta no quede abandonada.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=700&q=75" alt="Redes sociales en un celular">
+        <div data-icono="✨">
+          <h3>Perfil bien armado</h3>
+          <p class="comentario">Ordeno la foto, la descripción, los destacados y los datos para que te contacten fácil.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta servicio revelar">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=75" alt="Gráficos de resultados en una computadora">
+        <div data-icono="📊">
+          <h3>Seguimiento de resultados</h3>
+          <p class="comentario">Miramos qué publicaciones funcionan mejor y ajustamos el contenido a partir de eso.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS: aparece sola cuando cargás la primera, más abajo -->
+<section class="reseñas" id="reseñas" hidden>
+  <div class="container">
+
+    <div class="titulo revelar">
+      <h2>Lo que dicen mis clientes</h2>
+      <p>Experiencias de personas que me confiaron sus redes</p>
+    </div>
+
+    <div class="grid-reseñas" id="lista-reseñas" style="margin-top:45px"></div>
+
+  </div>
+</section>
+
+<!-- COMPROMISOS -->
+<section class="reseñas" id="compromisos">
+  <div class="container">
+
+    <div class="titulo revelar">
+      <h2>Lo que podés esperar de mí</h2>
+      <p>Así trabajo con cada negocio</p>
+    </div>
+
+    <div class="grid-reseñas" style="margin-top:45px">
+
+      <div class="tarjeta compromiso revelar">
+        <div class="cliente">
+          <div class="avatar" style="background:linear-gradient(135deg,#7042a6,#b77cf2)">👀</div>
+          <div class="nombre">Ves todo antes</div>
+        </div>
+        <p class="comentario">Te muestro cada publicación antes de subirla. Si algo no te gusta, lo cambiamos.</p>
+      </div>
+
+      <div class="tarjeta compromiso revelar">
+        <div class="cliente">
+          <div class="avatar" style="background:linear-gradient(135deg,#db4775,#fb7aa5)">💬</div>
+          <div class="nombre">Hablás conmigo</div>
+        </div>
+        <p class="comentario">Me escribís por WhatsApp y te respondo yo, claro y sin vueltas.</p>
+      </div>
+
+      <div class="tarjeta compromiso revelar">
+        <div class="cliente">
+          <div class="avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">📊</div>
+          <div class="nombre">Sabés qué funcionó</div>
+        </div>
+        <p class="comentario">Todos los meses te cuento qué publicaciones anduvieron bien y cuáles hay que mejorar.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como">
+  <div class="container">
+
+    <div class="titulo revelar">
+      <h2>¿Cómo funciona?</h2>
+      <p>Un proceso sencillo para mejorar las redes de tu negocio</p>
+    </div>
+
+    <div class="pasos">
+
+      <div class="paso revelar">
+        <div class="icono">🔎</div>
+        <h3>Analizamos tus redes</h3>
+        <p>Vemos cómo está tu perfil, qué publicás y a quién querés llegar.</p>
+      </div>
+
+      <div class="paso revelar">
+        <div class="icono">🎨</div>
+        <h3>Creamos el contenido</h3>
+        <p>Armo las publicaciones, historias y videos con el estilo de tu negocio.</p>
+      </div>
+
+      <div class="paso revelar">
+        <div class="icono">📈</div>
+        <h3>Publicamos y medimos</h3>
+        <p>Seguimos los resultados y mejoramos lo que se publica cada mes.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section>
+  <div class="container">
+    <div class="cta revelar">
+
+      <span class="mi-foto" aria-hidden="true"></span>
+
+      <div>
+        <h2>¿Querés que tus redes trabajen para tu negocio?</h2>
+        <p>Escribime y vemos juntos por dónde empezar.</p>
+      </div>
+
+      <a class="btn btn-verde"
+         href="https://wa.me/5492284690881">
+        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> Contactame
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer>
+  Tu negocio en redes sociales, mi compromiso.
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a class="whatsapp"
+   href="https://wa.me/5492284690881"
+   aria-label="WhatsApp">
+  <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+</a>
+
+<script>
+
+/* ==================================
+   CARGÁ ACÁ LAS RESEÑAS REALES DE TUS CLIENTES
+   Formato: ["Nombre", "Comentario", "Fecha", estrellas del 1 al 5],
+   Con la lista vacía, la sección no se muestra.
+   ================================== */
+const reseñas = [
+
+];
+
+const colores = [
+  "linear-gradient(135deg,#7042a6,#b77cf2)",
+  "linear-gradient(135deg,#db4775,#fb7aa5)",
+  "linear-gradient(135deg,#d97706,#fbbf24)",
+  "linear-gradient(135deg,#2563eb,#4fb3ff)",
+  "linear-gradient(135deg,#0f766e,#2dd4bf)"
+];
+
+if (reseñas.length) {
+  document.getElementById("reseñas").hidden = false;
+  document.getElementById("menu-reseñas").hidden = false;
+}
+
+reseñas.forEach(([nombre, comentario, fecha, estrellas], indice) => {
+
+  const iniciales = nombre.split(" ").map(p => p[0]).join("").slice(0, 2);
+  const tarjeta = document.createElement("div");
+  tarjeta.className = "tarjeta revelar";
+
+  tarjeta.innerHTML = `
+    <div class="cliente">
+      <div class="avatar" style="background:${colores[indice % colores.length]}">${iniciales}</div>
+      <div>
+        <div class="nombre">${nombre}</div>
+        <div class="fecha">${fecha}</div>
+      </div>
+    </div>
+    <div class="estrellas-tarjeta">${"★".repeat(estrellas)}${"☆".repeat(5 - estrellas)}</div>
+    <p class="comentario">${comentario}</p>
+  `;
+
+  document.getElementById("lista-reseñas").appendChild(tarjeta);
+
+});
+
+
+/* APARICIÓN AL HACER SCROLL */
+
+const elementos = document.querySelectorAll(".revelar");
+
+if ("IntersectionObserver" in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  elementos.forEach((el) => observador.observe(el));
+} else {
+  elementos.forEach((el) => el.classList.add("visible"));
+}
+
+</script>
+
+</body>
+</html>
