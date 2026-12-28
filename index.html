@@ -1319,6 +1319,92 @@ footer {
 
 .servicios + .reseñas { padding-top: 70px; }
 
+/* SOBRE MÍ */
+.sobre {
+  padding: 70px 0;
+  background: linear-gradient(180deg, #fbf6ff, #fff2f8);
+}
+
+.sobre-caja {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 50px;
+  max-width: 960px;
+  margin: auto;
+}
+
+.sobre .mi-foto {
+  width: 230px;
+  height: 230px;
+  border-width: 6px;
+  box-shadow: 0 0 0 5px #e63888, 0 24px 50px rgba(36,16,63,.25);
+}
+
+.sobre .titulo {
+  text-align: left;
+}
+
+.sobre .titulo h2::after {
+  left: 0;
+  margin-left: 0;
+}
+
+.sobre p {
+  color: #3a4659;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.sobre-datos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.sobre-datos li {
+  background: white;
+  color: var(--azul);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 30px;
+  box-shadow: 0 6px 18px rgba(36,16,63,.1);
+}
+
+.sobre + .reseñas {
+  padding-top: 70px;
+}
+
+@media (max-width: 760px) {
+  .sobre-caja {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .sobre .mi-foto {
+    width: 170px;
+    height: 170px;
+  }
+
+  .sobre .titulo {
+    text-align: center;
+  }
+
+  .sobre .titulo h2::after {
+    left: 50%;
+    margin-left: -35px;
+  }
+
+  .sobre-datos {
+    justify-content: center;
+  }
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1344,6 +1430,7 @@ footer {
     <nav class="menu">
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
       <a href="#reseñas" id="menu-reseñas" hidden>Reseñas</a>
       <a href="#como">Cómo funciona</a>
 
@@ -1476,6 +1563,38 @@ footer {
           <h3>Seguimiento de resultados</h3>
           <p class="comentario">Miramos qué publicaciones funcionan mejor y ajustamos el contenido a partir de eso.</p>
         </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="sobre" id="sobre-mi">
+  <div class="container">
+    <div class="sobre-caja revelar">
+
+      <span class="mi-foto" role="img" aria-label="Foto de Germán"></span>
+
+      <div>
+        <div class="titulo">
+          <h2>Sobre mí</h2>
+        </div>
+        <p>
+          Hola, soy Germán. Tengo 29 años, vivo en Tigre, Buenos Aires,
+          y hace 6 años que me dedico a gestionar redes sociales.
+        </p>
+        <p>
+          Me ocupo personalmente de cada cuenta: preparo las publicaciones,
+          edito los reels y las historias, y te voy contando cómo funciona todo.
+          La idea es que vos te dediques a tu negocio y no tengas que pensar
+          en qué publicar.
+        </p>
+        <ul class="sobre-datos">
+          <li>📱 6 años gestionando redes</li>
+          <li>📍 Tigre, Buenos Aires</li>
+          <li>💬 Trato directo conmigo</li>
+        </ul>
       </div>
 
     </div>
