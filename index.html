@@ -1426,6 +1426,14 @@ footer {
   box-shadow: var(--sombra);
 }
 
+.deslizar {
+  display: none;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--suave);
+}
+
 .reel h3 {
   margin-top: 16px;
   font-size: 16px;
@@ -1452,8 +1460,41 @@ footer {
   }
 
   .reel {
-    flex: 0 0 230px;
-    scroll-snap-align: start;
+    flex: 0 0 calc((100% - 36px) / 3);
+    scroll-snap-align: center;
+  }
+}
+
+/* En el celular, cada reel ocupa todo el ancho */
+@media (max-width: 600px) {
+  .lista-reels {
+    gap: 0;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    scrollbar-width: none;
+  }
+
+  .lista-reels::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel {
+    flex-basis: 100%;
+    scroll-snap-stop: always;
+  }
+
+  .reel video {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .reel h3 {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .deslizar {
+    display: block;
   }
 }
 
@@ -1633,26 +1674,27 @@ footer {
 
     <div class="lista-reels revelar">
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/reel-1.jpg" src="reels/reel-1.mp4"></video>
-        <h3>Cortes al ritmo</h3>
+        <video controls playsinline preload="none" poster="reels/neon.jpg" src="reels/neon.mp4"></video>
+        <h3>Neón y ritmo</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/reel-2.jpg" src="reels/reel-2.mp4"></video>
-        <h3>Transiciones</h3>
+        <video controls playsinline preload="none" poster="reels/zoom.jpg" src="reels/zoom.mp4"></video>
+        <h3>Zoom infinito</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/reel-3.jpg" src="reels/reel-3.mp4"></video>
-        <h3>Estilo cine</h3>
+        <video controls playsinline preload="none" poster="reels/liquido.jpg" src="reels/liquido.mp4"></video>
+        <h3>Efecto líquido</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/reel-4.jpg" src="reels/reel-4.mp4"></video>
-        <h3>Pantalla partida</h3>
+        <video controls playsinline preload="none" poster="reels/vuelo.jpg" src="reels/vuelo.mp4"></video>
+        <h3>Vuelo 3D</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/reel-5.jpg" src="reels/reel-5.mp4"></video>
-        <h3>Corrección de color</h3>
+        <video controls playsinline preload="none" poster="reels/mosaico.jpg" src="reels/mosaico.mp4"></video>
+        <h3>Mosaico</h3>
       </div>
     </div>
+    <p class="deslizar">Deslizá para ver los 5</p>
 
   </div>
 </section>
