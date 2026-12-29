@@ -1426,12 +1426,90 @@ footer {
   box-shadow: var(--sombra);
 }
 
-.deslizar {
+.marco {
+  position: relative;
+}
+
+.pasar {
   display: none;
-  margin-top: 10px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--suave);
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.pasar button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b2fd6, #e63888);
+  color: white;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(139,47,214,.3);
+}
+
+.pasar button:disabled {
+  opacity: .25;
+  box-shadow: none;
+}
+
+.puntos {
+  display: flex;
+  gap: 8px;
+}
+
+.puntos span {
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: #d6c8e6;
+  transition: .25s;
+}
+
+.puntos .activo {
+  width: 26px;
+  background: #8b2fd6;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.play::before {
+  content: "";
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b2fd6, #e63888);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+
+.play::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 9px);
+  top: calc(50% - 14px);
+  border-left: 24px solid white;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}
+
+.play.cargando::before {
+  animation: latido .8s ease-in-out infinite alternate;
+}
+
+@keyframes latido {
+  to { transform: scale(.85); }
 }
 
 .reel h3 {
@@ -1452,6 +1530,10 @@ footer {
     scroll-margin-top: 115px;
   }
 
+  .pasar {
+    display: flex;
+  }
+
   .lista-reels {
     display: flex;
     overflow-x: auto;
@@ -1468,9 +1550,12 @@ footer {
 /* En el celular, cada reel ocupa todo el ancho */
 @media (max-width: 600px) {
   .lista-reels {
-    gap: 0;
+    gap: 16px;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
+    margin-top: 20px;
+    padding: 0 20px 18px;
+    scroll-padding: 0 20px;
     scrollbar-width: none;
   }
 
@@ -1479,22 +1564,15 @@ footer {
   }
 
   .reel {
-    flex-basis: 100%;
+    flex-basis: calc(100% - 34px);
+    scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 
-  .reel video {
-    border-radius: 0;
-    box-shadow: none;
-  }
 
   .reel h3 {
     text-align: center;
     font-size: 18px;
-  }
-
-  .deslizar {
-    display: block;
   }
 }
 
@@ -1672,29 +1750,34 @@ footer {
       <p>Reels de muestra: edición, ritmo, color y música</p>
     </div>
 
+    <div class="pasar">
+      <button type="button" data-paso="-1" aria-label="Video anterior">&#8592;</button>
+      <div class="puntos"><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" data-paso="1" aria-label="Video siguiente">&#8594;</button>
+    </div>
+
     <div class="lista-reels revelar">
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/neon.jpg" src="reels/neon.mp4"></video>
+        <div class="marco"><video controls playsinline preload="none" poster="reels/neon.jpg" src="reels/neon.mp4?v=2"></video></div>
         <h3>Neón y ritmo</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/zoom.jpg" src="reels/zoom.mp4"></video>
+        <div class="marco"><video controls playsinline preload="none" poster="reels/zoom.jpg" src="reels/zoom.mp4?v=2"></video></div>
         <h3>Zoom infinito</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/liquido.jpg" src="reels/liquido.mp4"></video>
+        <div class="marco"><video controls playsinline preload="none" poster="reels/liquido.jpg" src="reels/liquido.mp4?v=2"></video></div>
         <h3>Efecto líquido</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/vuelo.jpg" src="reels/vuelo.mp4"></video>
+        <div class="marco"><video controls playsinline preload="none" poster="reels/vuelo.jpg" src="reels/vuelo.mp4?v=2"></video></div>
         <h3>Vuelo 3D</h3>
       </div>
       <div class="reel">
-        <video controls playsinline preload="none" poster="reels/mosaico.jpg" src="reels/mosaico.mp4"></video>
+        <div class="marco"><video controls playsinline preload="none" poster="reels/mosaico.jpg" src="reels/mosaico.mp4?v=2"></video></div>
         <h3>Mosaico</h3>
       </div>
     </div>
-    <p class="deslizar">Deslizá para ver los 5</p>
 
   </div>
 </section>
@@ -1916,10 +1999,59 @@ const elementos = document.querySelectorAll(".revelar");
 
 /* Al darle play a un reel, se pausan los demás */
 const videos = document.querySelectorAll(".reel video");
-videos.forEach((video) => video.addEventListener("play", () => {
-  videos.forEach((otro) => { if (otro !== video) otro.pause(); });
-}));
+videos.forEach((video) => {
+  // Botón de play propio: los controles aparecen recién cuando el video arranca
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "play";
+  boton.setAttribute("aria-label", "Reproducir video");
+  video.controls = false;
+  video.after(boton);
 
+  boton.addEventListener("click", () => {
+    boton.classList.add("cargando");
+    video.play().catch(() => {
+      // Si el teléfono no pudo, lo carga de nuevo y reintenta una vez
+      video.load();
+      video.play().catch(() => {
+        boton.classList.remove("cargando");
+        video.controls = true;
+      });
+    });
+  });
+
+  video.addEventListener("play", () => {
+    videos.forEach((otro) => { if (otro !== video) otro.pause(); });
+  });
+
+  video.addEventListener("playing", () => {
+    boton.classList.remove("cargando");
+    boton.hidden = true;
+    video.controls = true;
+  });
+
+  video.addEventListener("ended", () => {
+    boton.hidden = false;
+    video.controls = false;
+  });
+});
+
+/* Flechas y puntitos para pasar los reels en el teléfono */
+const lista = document.querySelector(".lista-reels");
+const puntos = document.querySelectorAll(".puntos span");
+const flechas = document.querySelectorAll(".pasar button");
+const paso = () => lista.children[1].offsetLeft - lista.children[0].offsetLeft;
+const marcar = () => {
+  const alFinal = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4;
+  const actual = alFinal ? puntos.length - 1 : Math.round(lista.scrollLeft / paso());
+  puntos.forEach((p, n) => p.classList.toggle("activo", n === actual));
+  flechas[0].disabled = lista.scrollLeft < 4;
+  flechas[1].disabled = alFinal;
+};
+flechas.forEach((f) => f.addEventListener("click", () => lista.scrollBy({ left: f.dataset.paso * paso(), behavior: "smooth" })));
+lista.addEventListener("scroll", marcar, { passive: true });
+window.addEventListener("resize", marcar);
+marcar();
 if ("IntersectionObserver" in window) {
   const observador = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
